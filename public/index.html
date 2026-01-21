@@ -1,11 +1,119 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <title>API Tester</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input {
+      display: block;
+      margin: 5px 0;
+      padding: 6px;
+      width: 250px;
+    }
+    button {
+      margin: 5px 0;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      min-height: 100px;
+    }
+  </style>
 </head>
 <body>
-    <h1>I am in Index.html</h1>
+
+  <h2>API Tester</h2>
+
+  <h3>Signup</h3>
+  <input id="signupName" placeholder="Name">
+  <input id="signupEmail" placeholder="Email">
+  <input id="signupPassword" placeholder="Password">
+  <button onclick="signup()">Signup</button>
+
+  <h3>Login</h3>
+  <input id="loginEmail" placeholder="Email">
+  <input id="loginPassword" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+  <h3>Protected API</h3>
+  <button onclick="getProtected()">Call Protected API</button>
+
+  <h3>Logout</h3>
+  <button onclick="logout()">Logout</button>
+
+  <h3>Response</h3>
+  <pre id="output"></pre>
+
+<script>
+const BASE_URL = "http://localhost:5000";
+
+function showOutput(data) {
+  document.getElementById("output").textContent =
+    typeof data === "string" ? data : JSON.stringify(data, null, 2);
+}
+
+async function signup() {
+  try {
+    const res = await fetch(`${BASE_URL}/api/auth/signup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+       user: {name: document.getElementById("signupName").value,
+        email: document.getElementById("signupEmail").value,
+        password: document.getElementById("signupPassword").value}
+      })
+    });
+
+    const data = await res.json();
+    showOutput(data);
+  } catch (err) {
+    showOutput("Signup Error: " + err.message);
+  }
+}
+
+async function login() {
+  try {
+    const res = await fetch(`${BASE_URL}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({user:{
+        email: document.getElementById("loginEmail").value,
+        password: document.getElementById("loginPassword").value
+      }})
+    });
+
+    const data = await res.json();
+    showOutput(data);
+  } catch (err) {
+    showOutput("Login Error: " + err.message);
+  }
+}
+
+async function getProtected() {
+  try {
+    const res = await fetch(`${BASE_URL}/api/all/protected`, {
+      method: "GET",
+      credentials: "include"
+    });
+
+    const data = await res.json();
+    showOutput(data);
+  } catch (err) {
+    showOutput("Protected API Error: " + err.message);
+  }
+}
+
+function logout() {
+  document.cookie = "";
+  showOutput("Logged out (cookies cleared)");
+}
+</script>
+
 </body>
 </html>
