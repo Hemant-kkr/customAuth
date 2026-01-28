@@ -1,0 +1,80 @@
+<section class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-white">
+  <div id="auth-forms" class="row shadow rounded-4 overflow-hidden w-75">
+
+    <!-- Image Column -->
+    <div class="col-lg-6 d-none d-lg-flex align-items-center justify-content-center p-4 bg-body-tertiary">
+      <img src="images/loginSignup.png" class="img-fluid rounded-4" alt="Auth Image">
+    </div>
+
+    <!-- Form Column -->
+    <div class="col-lg-6 col-md-12 p-5">
+
+      <div class="text-center mb-4">
+        <h1 class="fw-bold">QuoteStack</h1>
+        <p class="text-muted">Connect. Communicate. Collaborate.</p>
+      </div>
+ <div class="d-flex justify-content-center gap-3 mb-4">
+  <button id="loginTab" class="btn btn-outline-primary active" onclick="showLogin()">Login</button>
+  <button id="signupTab" class="btn btn-outline-primary" onclick="showSignup()">Signup</button>
+</div>
+
+      <!-- LOGIN -->
+      <form id="loginForm">
+        <h3 class="mb-3">Login</h3>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" id="loginEmail" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" id="loginPassword" class="form-control" required>
+        </div>
+
+        <button id="login-submit-btn" class="btn btn-primary w-100 mb-3">
+          Login
+        </button>
+
+        <p class="text-center">
+          Don’t have an account?
+          <span class="text-primary fw-semibold" style="cursor:pointer" onclick="showSignup()">Sign up</span>
+        </p>      
+      </form>
+
+      <!-- SIGNUP -->
+      <form id="signupForm" class="d-none">
+        <h3 class="mb-3">Signup</h3>
+
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" id="signupName" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" id="signupEmail" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" id="signupPassword" class="form-control" required>
+        </div>
+
+        <button id="signup-submit-btn" class="btn btn-primary w-100 mb-3">
+          Sign Up
+        </button>
+
+        <p class="text-center">
+          Already have an account?
+          <span class="text-primary fw-semibold" style="cursor:pointer" onclick="showLogin()">Login</span>
+        </p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+  <script src="js/auth.js"></script>
+<script src="js/common.js"></script>
+

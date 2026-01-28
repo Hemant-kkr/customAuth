@@ -1,0 +1,110 @@
+<main class=" mt-4">
+  <div class="profile-header"></div>
+
+  <div class="container">
+    <div class="card shadow-lg profile-card">
+      <div class="card-body p-4">
+        <div class="text-center mb-4">
+          <img 
+           src="<%= 'https://ui-avatars.com/api/?name=' + user.name + '&size=150&background=2FA4E7&color=fff&bold=true' %>"
+            alt="Profile Picture" 
+            class="rounded-circle profile-avatar mb-3"
+            id="profileAvatar"
+          />
+          <h2 class="fw-bold mb-1" id="userName"><%=user.name%></h2>
+          <p class="text-muted mb-2">
+            <i class="fas fa-envelope me-2"></i>
+            <span id="userEmail"><%= user.email%></span>
+          </p>
+          <p class="text-muted">
+            <i class="fas fa-calendar-alt me-2"></i>
+            Member since <span id="memberSince"><%= user.createdOn%></span>
+          </p>
+        </div>
+
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-user me-2"></i>User Information</h5>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label class="text-muted small">Full Name</label>
+                  <p class="mb-0 fw-bold" id="fullName"><%= user.name%></p>
+                </div>
+                <div class="mb-3">
+                  <label class="text-muted small">Email Address</label>
+                  <p class="mb-0 fw-bold" id="emailInfo"><%= user.email%></p>
+                </div>
+                <div class="mb-3">
+                  <label class="text-muted small">User ID</label>
+                  <p class="mb-0 fw-bold" id="userId"><%= user.userId%></p>
+                </div>
+                <div>
+                  <label class="text-muted small">Account Status</label>
+                  <p class="mb-0">
+                    <span class="badge bg-success">Active</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Activity Summary</h5>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label class="text-muted small">Total Questions</label>
+                  <p class="mb-0 fw-bold" id="totalQuestions">0 Questions</p>
+                </div>
+                <div class="mb-3">
+                  <label class="text-muted small">Total Answers</label>
+                  <p class="mb-0 fw-bold" id="totalAnswers">0 Answers</p>
+                </div>
+                <div class="mb-3">
+                  <label class="text-muted small">Best Answer Rate</label>
+                  <p class="mb-0 fw-bold">0%</p>
+                </div>
+                <div>
+                  <label class="text-muted small">Last Active</label>
+                  <p class="mb-0 fw-bold" id="lastActive">Today</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="text-center mt-4">
+          <button class="btn btn-primary btn-lg me-2">
+            <i class="fas fa-edit me-2"></i>Edit Profile
+          </button>
+          <button class="btn btn-outline-secondary btn-lg">
+            <i class="fas fa-cog me-2"></i>Settings
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Questions Section -->
+    <div class="card shadow-sm mt-4 mb-5">
+      <div class="card-header bg-light">
+        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Questions</h5>
+      </div>
+      <div class="card-body">
+        <div id="recentQuestions">
+          <p class="text-muted text-center py-4">No questions yet. Start asking to build your profile!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<script src="js/profile.js"></script>
+<script src="js/common.js"></script>

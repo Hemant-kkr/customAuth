@@ -1,0 +1,157 @@
+ <!-- <div id ="mainContent">
+
+    <section class="container my-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <form class="row g-3">
+
+            <div class="col-md-5">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Ask your question here..."
+              />
+            </div>
+
+                  <div class="col-md-4">
+                    <select class="form-select" required>
+                    <option value="">Select category</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+                    <option value="DBMS">DBMS</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Computer Networks">Computer Networks</option>
+                    <option value="Other">Other</option>
+                    </select>
+                  </div>
+
+            <div class="col-md-3 d-grid">
+              <button class="btn btn-primary" id="addQuestionBtn" >
+                Add Question
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <center class="mb-3">
+      <h3>All Posts</h3>
+
+        <section class="container">
+          <div class="row">
+            <aside class="col-lg-3 d-none d-lg-block">
+              <img
+                src="images/advt2.png"
+                class="img-fluid rounded"
+                alt=""
+                style="width: 100%; height: 500px;"
+              />
+            </aside>
+
+            <main class="col-lg-6 col-md-12">
+              <div id="allPosts" class="row gy-3">
+                
+              </div>
+                
+            </main>
+
+            <aside class="col-lg-3 d-none d-lg-block">
+              <img
+                src="images/advt2.png"
+                class="img-fluid rounded"
+                alt=""
+                style="width: 100%; height: 500px;"
+              />
+            </aside>
+          </div>
+        </section>
+
+</div> -->
+
+<main>
+  <div id="mainContent">
+    <!-- Question Form Section -->
+    <section class="container my-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">
+            <i class="fas fa-question-circle me-2"></i>Ask a Question
+          </h5>
+          <form class="row g-3">
+            <div class="col-md-5">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Ask your question here..."
+                id="questionInput"
+              />
+            </div>
+
+            <div class="col-md-4">
+              <select class="form-select" required id="categorySelect">
+                <option value="">Select category</option>
+                <option value="Programming">Programming</option>
+                <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+                <option value="DBMS">DBMS</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Computer Networks">Computer Networks</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="col-md-3 d-grid">
+              <button type="button" class="btn btn-primary" id="addQuestionBtn">
+                <i class="fas fa-plus-circle me-1"></i>Add Question
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Posts Section -->
+    <div class="text-center mb-3">
+      <h3 class="fw-bold">All Questions</h3>
+      <p class="text-muted">Browse through community discussions</p>
+    </div>
+
+    <section class="container mb-5">
+      <div class="row">
+        <!-- Left Sidebar -->
+        <aside class="col-lg-3 d-none d-lg-block">
+          <div class="sidebar-ad">
+            <img
+                src="images/advt2.png"
+                class="img-fluid rounded"
+                alt=""
+                style="width: 100%; height: 500px;"
+              />
+          </div>
+        </aside>
+
+   
+        <main class="col-lg-6 col-md-12 ">
+          <div id="allPosts" class="custom-scroll p-3 bg-light border"></div>
+        </main>
+
+  
+        <aside class="col-lg-3 d-none d-lg-block">
+          <div class="sidebar-ad">
+           <img
+                src="images/advt2.png"
+                class="img-fluid rounded"
+                alt=""
+                style="width: 100%; height: 500px;"
+              />
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+  <script src="js/homepage.js"></script>
+<script src="js/common.js"></script>

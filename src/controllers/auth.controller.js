@@ -1,5 +1,6 @@
 import { getAllUsers, setUser } from "../utils/queryDB.js";
 import {generateToken} from '../utils/tokenGenarator.js'
+import appError from "../utils/appError.js";
 import path from "path";
 import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
@@ -10,46 +11,40 @@ export async function signup(req, res, next) {
     const body = req.body;
     const { name, email, password } = body.user;
     if (!name || !email || !password) {
-      res.status(404).json({ message: "All feilds Required" });
-      return;
+      throw new appError("All feilds Required" ,404);
     }
-    const regesteredUsers = await getAllUsers(
-    path.join(__dirname, "../../","DB", "users.json"),
-    );
-    // console.log(typeof regesteredUsers)
+    const regesteredUsers = await getAllUsers();
     const isExisted = regesteredUsers.find((user) => user.email === email);
     if (isExisted) {
-      res.status(409).json({ message: "user already existed with this email" });
-      return;
+      throw new appError("user already existed with this email",409);
     }
+    const date =new Date();
     const newUser = {
       name: name,
       email: email,
       password: password,
+      userid:Math.random(),
+      createdOn:date.toLocaleDateString()
     };
-    const register = await setUser(
-     path.join(__dirname, "../../","DB", "users.json"),
-      newUser,
-    );
+    const register = await setUser(newUser);
     if (register) {
-      res.status(200).json({ message: "Account created Sucessfully" });
+      res.status(200).json({status:true, message: "Account created Sucessfully" });
     }
   } catch (error) {
-    throw error
+   next(error)
   }
 }
 
 export async function login(req, res, next) {
   try {
     const body = req.body;
+    console.log(body)
     const { email, password } = body.user;
     if (!email && !password) {
       res.status(404).json({ message: "All feilds Required" });
       return;
     }
-    const regesteredUsers = await getAllUsers(
-      path.join(__dirname, "../../", "DB", "users.json"),
-    );
+    const regesteredUsers = await getAllUsers();
     const isUser = regesteredUsers.find((user) => user.email === email);
     if (!isUser) {
       res.status(404).json({ message: "user not existed kindly signup" });
@@ -59,17 +54,34 @@ export async function login(req, res, next) {
       res.status(400).json({ message: "Incorrect Password" });
       return;
     }
-    const token = await generateToken(email);
+    const token = await generateToken(email,isUser.userid);
     if(!token)
     {
       res.status(500).json({ message: "unable to login" });
        return
     }
     res.cookie("authToken",token,{
-      signed:true,
-      httpOnly:true,
+      signed:true
     })
-     res.status(200).json({ message: "Login Sucessfully" ,token:token});
+     res.status(200).json({ message: "Login Sucessfully" ,token:token,redirect:true,url:'/'});
+  } catch (error) {
+    next(error);
+  }
+}
+
+
+export async function logout(req, res, next) {
+  try {
+    if (req.user) {
+      res.clearCookie('authToken', {
+        signed: true,
+         path: "/"   
+      });
+
+      res.redirect('/auth');
+    } else {
+       res.redirect('/auth');
+    }
   } catch (error) {
     next(error);
   }

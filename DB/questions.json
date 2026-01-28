@@ -1,0 +1,65 @@
+[
+  {
+    "description": "Swift AsyncStream prints Error when calling finish() from concurrent Task / DispatchQueue in Playground",
+    "category": "Data Structures & Algorithms",
+    "author": {
+      "name": "Bhoomi",
+      "avatarUrl": "https://ui-avatars.com/api/?name=Bhoomi&size=30&background=28a745&color=fff",
+      "userId": 0.08974161093873811
+    },
+    "createdAt": 1769560771306,
+    "questionId": 0.08549221735885659,
+    "upvotes": [],
+    "downvotes": [
+      0.5425168643125025,
+      0.7219299386060987
+    ],
+    "answers": [
+      {
+        "author": {
+          "userId": 0.7219299386060987,
+          "userName": "Priyanka"
+        },
+        "answer": "hey you are right",
+        "userName": "Priyanka",
+        "timestamp": 1769570839424,
+        "answerId": 0.5966791833864595,
+        "upvotes": [
+          0.5425168643125025
+        ],
+        "downvotes": []
+      },
+      {
+        "author": {
+          "userId": 0.08974161093873811,
+          "userName": "Bhoomi"
+        },
+        "answer": "dsfvdfvd",
+        "userName": "Bhoomi",
+        "timestamp": 1769560825384,
+        "answerId": 0.6219203227408734,
+        "upvotes": [
+          0.7219299386060987,
+          0.08974161093873811,
+          0.5425168643125025
+        ],
+        "downvotes": []
+      },
+      {
+        "author": {
+          "userId": 0.08974161093873811,
+          "userName": "Bhoomi"
+        },
+        "answer": "vdfvsv\n",
+        "userName": "Bhoomi",
+        "timestamp": 1769560784156,
+        "answerId": 0.2564271251216246,
+        "upvotes": [
+          0.5425168643125025,
+          0.7219299386060987
+        ],
+        "downvotes": []
+      }
+    ]
+  }
+]

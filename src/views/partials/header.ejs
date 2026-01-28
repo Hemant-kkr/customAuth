@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+<div class="container-fluid">
+  <a class="navbar-brand" href="#">QuoteStack</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarColor02">
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <li class="nav-item">
+       <a class="nav-link <%= page === 'home' ? 'active' : '' %>" href="/">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link  <%= page==='profile' ? 'active':''%>" href="/profile">Profile</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <%= page==='about' ? 'active':''%>" href="/about">About</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <%= page==='contact' ? 'active':''%>" href="/contact">Contact</a>
+      </li>
+    </ul>
+    <!-- <form class="d-flex" role="search">
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+      <button class="btn btn-outline-light" type="submit">Search</button>
+    </form> -->
+    <% if(!logged){%>
+     <ul class="navbar-nav ms-auto">
+      <li class="nav-item">
+      <button onclick="showSignup()" id="signup-submit-btn" class="btn btn-outline-light w-100">
+        Sign Up
+      </button>
+      </li>
+      <li class="nav-item">
+      <button onclick="showLogin()" id="login-submit-btn" class=" ms-2 btn btn-light w-100">
+        Log In
+      </button>
+      </li>
+    </ul>
+
+    <%} else {%>
+<ul class="navbar-nav ms-auto">
+      <li class="nav-item">
+      <button onclick="logout()"  id="logout-submit-btn" class="ms-1  btn btn-danger w-100">
+       logout
+      </button>
+      </li>
+    </ul>
+      <%}%>
+    
+  </div>
+</div>
+</nav>

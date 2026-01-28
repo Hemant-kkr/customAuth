@@ -1,0 +1,159 @@
+<main>
+  <section class="question-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb" style="color: black;">
+          <li class="breadcrumb-item active text-black"><a href="/" class="text-white">Home</a></li>
+          <li class="breadcrumb-item active text-black" aria-current="page">Question</li>
+        </ol>
+      </nav>
+      <div>
+        <span class="badge bg-light text-dark me-2" id="categoryBadge">Category</span>
+        <small class="text-white-50">Asked Asked <span id="questionDate">`${timeAgo(question.createdAt)}`</span></small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Question Content -->
+  <section class="container my-4">
+    <div class="row">
+      <!-- Main Content -->
+      <div class="col-lg-9">
+        <!-- Question Card -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <div class="row">
+              <!-- Vote Section -->
+              <div class="col-auto">
+                <div class="vote-buttons">
+                  <button class="vote-btn <%= isup ? 'bg-green' : '' %>" id="upvoteBtn">
+                    <i class="fas fa-chevron-up"></i>
+                  </button>
+
+                  <div class="vote-count" id="voteCount"><%= count%></div>
+
+                  <button class="vote-btn <%= isdown ? 'bg-green' : '' %>" id="downvoteBtn">
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+
+                </div>
+              </div>
+
+              <!-- Question Content -->
+              <div class="col">
+                <div class="question-content mb-4" id="questionContent">
+                  <p>
+                    <%= question.description%>
+                  </p>
+                </div>
+
+                <!-- Question Meta -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                  <div>
+                    <button class="btn btn-sm btn-outline-primary me-2">
+                      <i class="fas fa-share-alt me-1"></i>Share
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary">
+                      <i class="fas fa-bookmark me-1"></i>Save
+                    </button>
+                  </div>
+                  <div class="author-box mt-3 mt-md-0">
+                    <small class="text-muted d-block">Asked by</small>
+                    <div class="d-flex align-items-center mt-2">
+                      <img src="<%= question.author.avatarUrl %>" alt="Author" class="rounded-circle me-2" width="40"
+                        height="40" id="authorAvatar">
+                      <div>
+                        <strong id="authorName">
+                          <%= question.author.name%>
+                        </strong>
+                        <small class="text-muted d-block" id="authorId">User ID:<%= question.author.userId %></small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Answers Section -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-light">
+            <h5 class="mb-0">
+              <i class="fas fa-comments me-2"></i>
+              <span id="answerCount">
+                <%= question.answers.length %>
+              </span> Answers
+            </h5>
+          </div>
+          <div class="card-body" id="answersContainer">
+            <% if (question.answers.length===0) { %>
+              <p class="text-muted text-center py-4">No answers yet. Be the first to answer!</p>
+              <% }%>
+          </div>
+        </div>
+
+        <!-- Add Answer Section -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="fas fa-pen me-2"></i>Your Answer</h5>
+          </div>
+          <div class="card-body">
+            <form id="answerForm">
+              <div class="mb-3">
+                <textarea class="form-control" rows="6" placeholder="Write your answer here..." id="answerContent"
+                  required></textarea>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">
+                  <i class="fas fa-info-circle me-1"></i>
+                  Be clear and detailed in your answer
+                </small>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-paper-plane me-1"></i>Post Answer
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <!-- Question Stats -->
+        <div class="card shadow-sm mb-3">
+          <div class="card-header bg-light">
+            <h6 class="mb-0">Question Stats</h6>
+          </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <small class="text-muted">Views</small>
+              <p class="mb-0 fw-bold" id="viewCount">0</p>
+            </div>
+            <div class="mb-3">
+              <small class="text-muted">Answers</small>
+              <p class="mb-0 fw-bold" id="sidebarAnswerCount">0</p>
+            </div>
+            <div>
+              <small class="text-muted">Last Activity</small>
+              <p class="mb-0 fw-bold" id="lastActivity">Just now</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related Questions -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-light">
+            <h6 class="mb-0">Related Questions</h6>
+          </div>
+          <div class="card-body" id="relatedQuestions">
+            <p class="text-muted small">Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/question.js"></script>
+<script src="js/common.js"></script>
